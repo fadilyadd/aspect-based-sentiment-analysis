@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local data (not committed)
+# Allow CSV/text data files (small, needed for demos to run after clone)
+# But exclude large binary dataset caches
+*.tsv
+*.parquet
+*.h5
+*.pkl
+*.joblib
+*.npz
+*.npy
+*.bin
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+
+# Large model artifacts
+models/*.h5
+models/*.keras
+models/*.pt
+models/*.pth
+models/*.pkl
+models/*.joblib
+models/*.bin
+
+# Node (in case any project uses it)
+node_modules/
+.npm
+.yarn
+
+# Test outputs
+test_outputs/

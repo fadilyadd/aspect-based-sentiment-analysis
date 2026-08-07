@@ -1,0 +1,59 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+!.ipynb_checkpoints/.gitkeep
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ChromaDB persistent storage (regenerate from code)
+models/chroma_db/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# Benchmark results
+benchmark_results/
+metrics_output/
+
+# Downloaded models
+models/*.bin
+models/*.gguf
+models/*.safetensors
+!models/.gitkeep

@@ -1,0 +1,34 @@
+# Core
+torch>=2.0.0
+torchvision>=0.15.0
+pytorch-lightning>=2.0.0
+torchmetrics>=1.0.0
+
+# Data & Augmentation
+albumentations>=1.3.1
+Pillow>=9.5.0
+kagglehub>=1.0.0
+
+# Training
+tqdm>=4.65.0
+tensorboard>=2.13.0
+wandb>=0.15.0           # Opsional — experiment tracking
+
+# Evaluation & Visualization
+matplotlib>=3.7.1
+seaborn>=0.12.2
+scikit-learn>=1.3.0
+numpy>=1.24.3
+
+# Utilities
+pyyaml>=6.0
+termcolor>=3.0.0
+colorama>=0.4.6
+
+# Export
+onnx>=1.14.0
+onnxruntime>=1.15.1     # Opsional — ONNX inference
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0

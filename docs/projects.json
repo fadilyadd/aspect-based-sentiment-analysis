@@ -1,0 +1,710 @@
+{
+  "ml": [
+    {
+      "name": "03-cnn-image-classification",
+      "port": 5014,
+      "description": "> Proyek klasifikasi gambar 10 kelas pada dataset **CIFAR-10** menggunakan arsitektur",
+      "interactive": false,
+      "category": "Computer-Vision",
+      "path": "Project-ML/Computer-Vision/03-cnn-image-classification"
+    },
+    {
+      "name": "plant-disease-classification",
+      "port": 5020,
+      "description": "> Computer Vision ML pipeline for detecting plant disease status from image-derived features.",
+      "interactive": false,
+      "category": "Computer-Vision",
+      "path": "Project-ML/Computer-Vision/plant-disease-classification"
+    },
+    {
+      "name": "02-sentiment-analysis-dashboard",
+      "port": 5013,
+      "description": "> Analisis sentimen teks bahasa Indonesia secara real-time menggunakan model BERT yang telah di-fine-tune, ditampilkan m",
+      "interactive": true,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/02-sentiment-analysis-dashboard"
+    },
+    {
+      "name": "ab-testing-converter-predictor",
+      "port": 5017,
+      "description": "> Machine Learning API for predicting A/B test conversion outcomes using dual LightGBM models.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/ab-testing-converter-predictor"
+    },
+    {
+      "name": "abalone-age-classification",
+      "port": 6003,
+      "description": "RandomForest classifier to predict abalone age class from physical measurements.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/abalone-age-classification"
+    },
+    {
+      "name": "ai-resume-screener-penyaring-resume-berbasis-ai",
+      "port": 5011,
+      "description": null,
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/ai-resume-screener-penyaring-resume-berbasis-ai"
+    },
+    {
+      "name": "airbnb-price-predictor",
+      "port": 5022,
+      "description": "> Regression ML pipeline for predicting Airbnb listing prices using LightGBM.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/airbnb-price-predictor"
+    },
+    {
+      "name": "anomaly-network-intrusion",
+      "port": 6013,
+      "description": "ML-powered network intrusion detection using traffic analysis.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/anomaly-network-intrusion"
+    },
+    {
+      "name": "banknote-authentication",
+      "port": 6004,
+      "description": "Binary classification to detect fake/real banknotes using physical features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/banknote-authentication"
+    },
+    {
+      "name": "bankruptcy-predictor",
+      "port": 5014,
+      "description": "Binary classification model predicting corporate bankruptcy (NB=solvent, B=bankruptcy) using XGBoost.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/bankruptcy-predictor"
+    },
+    {
+      "name": "breast-cancer-wisconsin",
+      "port": 5011,
+      "description": "Breast cancer classification (malignant vs benign) using XGBoost binary classification.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/breast-cancer-wisconsin"
+    },
+    {
+      "name": "car-price-prediction",
+      "port": 6022,
+      "description": "ML regression project predicting car prices from vehicle features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/car-price-prediction"
+    },
+    {
+      "name": "chronic-kidney-disease",
+      "port": 5012,
+      "description": "Chronic Kidney Disease (CKD) classification using Random Forest binary classification.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/chronic-kidney-disease"
+    },
+    {
+      "name": "credit-card-fraud-detection",
+      "port": null,
+      "description": "> Detect fraudulent credit card transactions using ensemble methods with extreme class imbalance handling. Demonstrates ",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/credit-card-fraud-detection"
+    },
+    {
+      "name": "crop-recommendation",
+      "port": 6011,
+      "description": "ML-powered crop recommendation based on soil nutrients and environmental conditions.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/crop-recommendation"
+    },
+    {
+      "name": "customer-churn-telecom",
+      "port": 6014,
+      "description": "ML-powered customer churn prediction for telecom services.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/customer-churn-telecom"
+    },
+    {
+      "name": "demand-forecasting-retail",
+      "port": 6034,
+      "description": "Regression project to forecast retail sales using store and temporal features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/demand-forecasting-retail"
+    },
+    {
+      "name": "diabetes-readmission-predictor",
+      "port": 5010,
+      "description": "Hospital readmission prediction for diabetic patients using LightGBM multi-class classification.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/diabetes-readmission-predictor"
+    },
+    {
+      "name": "drug-consumption-classification",
+      "port": 5031,
+      "description": "> Predict drug consumption risk class from personality traits and demographic features. Multi-class classification using",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/drug-consumption-classification"
+    },
+    {
+      "name": "dry-bean-classification",
+      "port": 6005,
+      "description": "SVM classifier to classify dry beans into 3 types: Sekeli, Bombay, CA.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/dry-bean-classification"
+    },
+    {
+      "name": "employee-attrition-predict",
+      "port": 5012,
+      "description": null,
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/employee-attrition-predict"
+    },
+    {
+      "name": "employee-performance-predictor",
+      "port": 5024,
+      "description": "HR ML project that predicts employee performance ratings based on work-related features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/employee-performance-predictor"
+    },
+    {
+      "name": "energy-efficiency-buildings",
+      "port": 6015,
+      "description": "ML-powered prediction of heating and cooling loads for buildings.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/energy-efficiency-buildings"
+    },
+    {
+      "name": "fake-news-detector",
+      "port": 5001,
+      "description": "> Binary classifier to distinguish real news from fake news. Trained on the ISOT Fake News Dataset \u2014 one of the largest ",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/fake-news-detector"
+    },
+    {
+      "name": "heart-disease-predictor",
+      "port": 5002,
+      "description": "> Predict heart disease from clinical measurements. Binary classification between healthy and disease based on 13 clinic",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/heart-disease-predictor"
+    },
+    {
+      "name": "image-quality-assessment",
+      "port": 6032,
+      "description": "Regression: predict image quality score (0-100) from image features using Random Forest Regressor.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/image-quality-assessment"
+    },
+    {
+      "name": "indonesian-sentiment-analysis",
+      "port": 5005,
+      "description": "> Analyze sentiment of Indonesian e-commerce reviews (Shopee) using TF-IDF and ML classifiers. Trained on **2,084 real S",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/indonesian-sentiment-analysis"
+    },
+    {
+      "name": "insurance-premium-prediction",
+      "port": 6021,
+      "description": "ML regression project predicting insurance charges from applicant features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/insurance-premium-prediction"
+    },
+    {
+      "name": "loan-default-predictor",
+      "port": 5013,
+      "description": "Binary classification model predicting loan default (0=paid, 1=defaulted) using LightGBM.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/loan-default-predictor"
+    },
+    {
+      "name": "mall-customer-segmentation",
+      "port": 6002,
+      "description": "KMeans clustering on mall customer data to identify 5 segments.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/mall-customer-segmentation"
+    },
+    {
+      "name": "meeting-intelligence-pipeline-pipeline-kecerdasan-rapat-ai",
+      "port": 5007,
+      "description": "> **Bahasa:** Ambil transkrip rapat (plain text) \u2192 keluarin rangkuman, action items, keputusan, sentiment per peserta, d",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/meeting-intelligence-pipeline-pipeline-kecerdasan-rapat-ai"
+    },
+    {
+      "name": "music-genre-classification",
+      "port": 5003,
+      "description": "> Classify music into 10 genres using audio acoustic features (MFCCs, chroma, spectral). Demonstrates the complete pipel",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/music-genre-classification"
+    },
+    {
+      "name": "music-mood-classification",
+      "port": 6024,
+      "description": "ML multiclass classification project classifying music tracks by mood.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/music-mood-classification"
+    },
+    {
+      "name": "online-shopping-intent-predictor",
+      "port": 5026,
+      "description": "Binary classification model that predicts whether an online shopper will complete a purchase based on session behavior f",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/online-shopping-intent-predictor"
+    },
+    {
+      "name": "parkinson-voice-detector",
+      "port": 5004,
+      "description": "> Detect Parkinson's Disease from voice acoustic measurements. Uses 22 voice features (Jitter, Shimmer, NHR, HNR, etc.) ",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/parkinson-voice-detector"
+    },
+    {
+      "name": "portfolio-risk-prediction",
+      "port": 6025,
+      "description": "ML binary classification project predicting portfolio risk alerts.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/portfolio-risk-prediction"
+    },
+    {
+      "name": "real-estate-price-prediction",
+      "port": 5025,
+      "description": "Regression ML project that predicts real estate property prices based on property features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/real-estate-price-prediction"
+    },
+    {
+      "name": "skin-lesion-classification",
+      "port": 6023,
+      "description": "ML multiclass classification project classifying skin lesions.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/skin-lesion-classification"
+    },
+    {
+      "name": "smart-expense-intelligence-sistem-pengeluaran-pintar",
+      "port": 5006,
+      "description": "> **Bahasa:** Proses kwitansi/faktur \u2192 auto-categorize \u2192 detect anomaly \u2192 prediksi approval reimbursement \u2014 semua otomat",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/smart-expense-intelligence-sistem-pengeluaran-pintar"
+    },
+    {
+      "name": "sms-spam-classifier",
+      "port": 5015,
+      "description": "Text classification model detecting spam (1) vs ham (0) SMS messages using TF-IDF + Logistic Regression.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/sms-spam-classifier"
+    },
+    {
+      "name": "spam-sms-detection",
+      "port": 6031,
+      "description": "Binary classification: detect spam vs legitimate SMS using Naive Bayes + Logistic Regression with TF-IDF features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/spam-sms-detection"
+    },
+    {
+      "name": "student-dropout-predictor",
+      "port": null,
+      "description": "> Predict which students are at risk of dropping out based on demographic, social, and academic factors. Multi-class cla",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/student-dropout-predictor"
+    },
+    {
+      "name": "student-performance-prediction",
+      "port": 6035,
+      "description": "Binary classification: predict whether a student will pass based on study habits and background features.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/student-performance-prediction"
+    },
+    {
+      "name": "telco-churn-predictor",
+      "port": 5002,
+      "description": "> Predict which telecom customers will churn. Identify key churn drivers with interpretable ML models trained on real IB",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/telco-churn-predictor"
+    },
+    {
+      "name": "traffic-anomaly-detector",
+      "port": 5005,
+      "description": "> Forecast hourly traffic volume and detect anomalies in the Metro Interstate dataset. Identifies unusual traffic patter",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/traffic-anomaly-detector"
+    },
+    {
+      "name": "water-potability-classification",
+      "port": 5023,
+      "description": "Environmental ML project that classifies water potability based on physicochemical properties.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/water-potability-classification"
+    },
+    {
+      "name": "wholesale-customer-segmentation",
+      "port": 6001,
+      "description": "KMeans clustering on wholesale customer data to identify 5 customer segments.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/wholesale-customer-segmentation"
+    },
+    {
+      "name": "wine-quality-classification",
+      "port": 5027,
+      "description": "Multi-class classification model that predicts wine quality scores (3\u20139) based on physicochemical properties.",
+      "interactive": false,
+      "category": "Predictive-Analytics",
+      "path": "Project-ML/Predictive-Analytics/wine-quality-classification"
+    },
+    {
+      "name": "01-rag-knowledge-base-qa",
+      "port": 5009,
+      "description": "> **Bahasa:** Tanya dokumen internal pakai bahasa natural \u2192 jawaban akurat dengan sumber terverifikasi.",
+      "interactive": false,
+      "category": "RAG-Knowledge-Base",
+      "path": "Project-ML/RAG-Knowledge-Base/01-rag-knowledge-base-qa"
+    },
+    {
+      "name": "cloud-instance-sagemaker",
+      "port": 5028,
+      "description": "Multi-output regression model that predicts CPU utilization and hourly cost for cloud instances based on workload and ha",
+      "interactive": false,
+      "category": "RAG-Knowledge-Base",
+      "path": "Project-ML/RAG-Knowledge-Base/cloud-instance-sagemaker"
+    },
+    {
+      "name": "emotion-detection-ibm",
+      "port": 5000,
+      "description": "Welcome to the final project for this course! In this project, you will demonstrate your knowledge and skills in app cre",
+      "interactive": true,
+      "category": "RAG-Knowledge-Base",
+      "path": "Project-ML/RAG-Knowledge-Base/emotion-detection-ibm"
+    },
+    {
+      "name": "knowledge-base-qa-sistem-tanya-jawab-berbasis-rag",
+      "port": 5008,
+      "description": "> **Bahasa:** Tanya dokumen internal pakai bahasa natural \u2192 jawaban akurat dengan sumber. RAG (Retrieval-Augmented Gener",
+      "interactive": false,
+      "category": "RAG-Knowledge-Base",
+      "path": "Project-ML/RAG-Knowledge-Base/knowledge-base-qa-sistem-tanya-jawab-berbasis-rag"
+    },
+    {
+      "name": "05-movie-recommender",
+      "port": 5016,
+      "description": "> Sistem rekomendasi film personalisasi menggunakan Collaborative Filtering (SVD), Content-Based Filtering (TF-IDF), dan",
+      "interactive": true,
+      "category": "Recommender-Systems",
+      "path": "Project-ML/Recommender-Systems/05-movie-recommender"
+    },
+    {
+      "name": "music-recommendation-engine",
+      "port": 5018,
+      "description": "> Hybrid music recommendation API using collaborative filtering + content-based NearestNeighbors.",
+      "interactive": false,
+      "category": "Recommender-Systems",
+      "path": "Project-ML/Recommender-Systems/music-recommendation-engine"
+    },
+    {
+      "name": "recommendation-system-collaborative",
+      "port": 6033,
+      "description": "Recommendation system using matrix factorization (SVD) to predict missing user-item ratings.",
+      "interactive": false,
+      "category": "Recommender-Systems",
+      "path": "Project-ML/Recommender-Systems/recommendation-system-collaborative"
+    },
+    {
+      "name": "04-stock-forecasting",
+      "port": 5015,
+      "description": "> Prediksi harga saham masa depan menggunakan LSTM & Prophet dengan dashboard interaktif Streamlit.",
+      "interactive": true,
+      "category": "Time-Series-Forecasting",
+      "path": "Project-ML/Time-Series-Forecasting/04-stock-forecasting"
+    },
+    {
+      "name": "bike-sharing-demand-forecasting",
+      "port": 5030,
+      "description": "ML fullstack project for forecasting hourly bike rental demand using LightGBM regression.",
+      "interactive": false,
+      "category": "Time-Series-Forecasting",
+      "path": "Project-ML/Time-Series-Forecasting/bike-sharing-demand-forecasting"
+    },
+    {
+      "name": "electricity-price-forecasting",
+      "port": 6012,
+      "description": "ML-powered electricity price forecasting using temporal and environmental features.",
+      "interactive": false,
+      "category": "Time-Series-Forecasting",
+      "path": "Project-ML/Time-Series-Forecasting/electricity-price-forecasting"
+    },
+    {
+      "name": "energy-consumption-forecasting",
+      "port": 5016,
+      "description": "> Machine Learning regression API for forecasting household power consumption using LightGBM.",
+      "interactive": false,
+      "category": "Time-Series-Forecasting",
+      "path": "Project-ML/Time-Series-Forecasting/energy-consumption-forecasting"
+    }
+  ],
+  "nlp": [
+    {
+      "name": "chatbot-open-domain",
+      "port": 7042,
+      "description": "Retrieve bot responses using TF-IDF cosine similarity retrieval.",
+      "interactive": false,
+      "category": "Conversational-AI",
+      "path": "Project-NLP/Conversational-AI/chatbot-open-domain"
+    },
+    {
+      "name": "topic-modeling-lda",
+      "port": 7031,
+      "description": "LDA topic modeling on synthetic corpus with 5 topics (tech, health, business, sports, entertainment).",
+      "interactive": false,
+      "category": "Conversational-AI",
+      "path": "Project-NLP/Conversational-AI/topic-modeling-lda"
+    },
+    {
+      "name": "question-answering-extractive",
+      "port": 7052,
+      "description": "NLP project: predict answer spans in context paragraphs. Keyword overlap + RandomForest span prediction.",
+      "interactive": false,
+      "category": "Speech-and-Language-Quality",
+      "path": "Project-NLP/Speech-and-Language-Quality/question-answering-extractive"
+    },
+    {
+      "name": "speech-to-text-transcription",
+      "port": 7032,
+      "description": "Maps 39-dim audio features (mfcc means/stds/deltas) to text transcriptions via RandomForest.",
+      "interactive": false,
+      "category": "Speech-and-Language-Quality",
+      "path": "Project-NLP/Speech-and-Language-Quality/speech-to-text-transcription"
+    },
+    {
+      "name": "spelling-correction-grammar",
+      "port": 7033,
+      "description": "Rule-based spelling correction using word frequency dictionary and edit distance.",
+      "interactive": false,
+      "category": "Speech-and-Language-Quality",
+      "path": "Project-NLP/Speech-and-Language-Quality/spelling-correction-grammar"
+    },
+    {
+      "name": "language-model-finetuning",
+      "port": 7047,
+      "description": "NLP regression: evaluate text completion quality using N-gram perplexity scoring.",
+      "interactive": false,
+      "category": "Text-Generation",
+      "path": "Project-NLP/Text-Generation/language-model-finetuning"
+    },
+    {
+      "name": "multilingual-translation",
+      "port": 7048,
+      "description": "English to Indonesian translation using dictionary-based word replacement.",
+      "interactive": false,
+      "category": "Text-Generation",
+      "path": "Project-NLP/Text-Generation/multilingual-translation"
+    },
+    {
+      "name": "paraphrase-detection",
+      "port": 7050,
+      "description": "NLP project: detect paraphrases with TF-IDF cosine similarity + RandomForest.",
+      "interactive": false,
+      "category": "Text-Generation",
+      "path": "Project-NLP/Text-Generation/paraphrase-detection"
+    },
+    {
+      "name": "sentence-embeddings-similarity",
+      "port": 7053,
+      "description": "NLP regression: predict semantic similarity between sentence pairs using TF-IDF cosine + RandomForestRegressor.",
+      "interactive": false,
+      "category": "Text-Generation",
+      "path": "Project-NLP/Text-Generation/sentence-embeddings-similarity"
+    },
+    {
+      "name": "text-summarization-extractive",
+      "port": null,
+      "description": "> Extractive text summarization using TF-IDF sentence scoring. Ranks sentences by their TF-IDF word importance and retur",
+      "interactive": false,
+      "category": "Text-Generation",
+      "path": "Project-NLP/Text-Generation/text-summarization-extractive"
+    },
+    {
+      "name": "transliteration-en-id",
+      "port": 7055,
+      "description": "NLP sequence-to-sequence: convert English words to Indonesian phonetic spellings using rule-based character mapping.",
+      "interactive": false,
+      "category": "Text-Generation",
+      "path": "Project-NLP/Text-Generation/transliteration-en-id"
+    },
+    {
+      "name": "aspect-based-sentiment-analysis",
+      "port": 7041,
+      "description": "NLP project: ABSA with TF-IDF + LogisticRegression per aspect.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/aspect-based-sentiment-analysis"
+    },
+    {
+      "name": "document-classification-legal",
+      "port": 7043,
+      "description": "Classify legal documents into: contract, regulation, ruling, agreement.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/document-classification-legal"
+    },
+    {
+      "name": "emoji-prediction",
+      "port": 6008,
+      "description": "A production-ready emoji category prediction pipeline. Classifies short text",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/emoji-prediction"
+    },
+    {
+      "name": "emotion-detection-text",
+      "port": 7044,
+      "description": "NLP classification: detect emotion (happy/sad/angry/fearful/surprised/neutral) from text using TF-IDF + RandomForest.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/emotion-detection-text"
+    },
+    {
+      "name": "fake-news-detector-nlp",
+      "port": 6004,
+      "description": "A fullstack NLP application for detecting fake news articles using TF-IDF vectorization and XGBoost classification.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/fake-news-detector-nlp"
+    },
+    {
+      "name": "hate-speech-detection-indonesian",
+      "port": 7045,
+      "description": "Classify Indonesian comments as hate or non-hate speech.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/hate-speech-detection-indonesian"
+    },
+    {
+      "name": "intent-classification-chatbot",
+      "port": 6007,
+      "description": "A production-ready intent classification pipeline for chatbot systems. Classifies",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/intent-classification-chatbot"
+    },
+    {
+      "name": "intent-recognition-multilingual",
+      "port": 7035,
+      "description": "Multilingual (ID/EN/FR/ES) intent recognition: 6 intents \u00d7 4 languages.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/intent-recognition-multilingual"
+    },
+    {
+      "name": "keyword-extraction",
+      "port": 7046,
+      "description": "Extract top keywords from documents using TF-IDF + TextRank.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/keyword-extraction"
+    },
+    {
+      "name": "language-detection",
+      "port": 6005,
+      "description": "A fullstack NLP application for detecting the language of text snippets using TF-IDF vectorization and LightGBM multi-cl",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/language-detection"
+    },
+    {
+      "name": "named-entity-recognition-bert",
+      "port": 7049,
+      "description": "NLP project: NER with rule-based + CRF fallback. Token-level PER/LOC/ORG/O tagging.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/named-entity-recognition-bert"
+    },
+    {
+      "name": "news-category-classifier",
+      "port": 6003,
+      "description": "A fullstack NLP project for multi-class news article categorization using TF-IDF and LightGBM.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/news-category-classifier"
+    },
+    {
+      "name": "profanity-filter-indonesian",
+      "port": 7051,
+      "description": "NLP binary classification + text sanitization: detect and sanitize Indonesian profanity using keyword matching + RandomF",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/profanity-filter-indonesian"
+    },
+    {
+      "name": "sentiment-analysis-imdb",
+      "port": 6001,
+      "description": "A fullstack NLP project for binary sentiment classification of movie reviews using TF-IDF and Logistic Regression.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/sentiment-analysis-imdb"
+    },
+    {
+      "name": "slang-normalization-indonesian",
+      "port": 7034,
+      "description": "Indonesian slang to formal normalization using dictionary + RandomForest classifier.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/slang-normalization-indonesian"
+    },
+    {
+      "name": "spam-email-classifier",
+      "port": 6002,
+      "description": "A fullstack NLP project for binary spam detection in emails using TF-IDF and Random Forest.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/spam-email-classifier"
+    },
+    {
+      "name": "text-style-transfer",
+      "port": 7054,
+      "description": "NLP project: transfer text between formal/informal styles using rule-based word replacement.",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/text-style-transfer"
+    },
+    {
+      "name": "toxic-comment-classifier",
+      "port": 6006,
+      "description": "A fullstack NLP application for classifying comments as toxic or non-toxic using TF-IDF vectorization and Logistic Regre",
+      "interactive": false,
+      "category": "Text-Understanding",
+      "path": "Project-NLP/Text-Understanding/toxic-comment-classifier"
+    }
+  ]
+}

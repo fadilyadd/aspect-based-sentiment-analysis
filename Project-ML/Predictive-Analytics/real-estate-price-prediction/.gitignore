@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+models/*.pkl
+data/raw/
+.ipynb_checkpoints/
+.DS_Store
+*.log
