@@ -32,6 +32,9 @@
     prog = Math.min(prog + Math.random() * 0.15, 0.7);
     setProgress(prog);
   }, 80);
+  // Start logo animation early
+  var logo = document.getElementById('loader-logo');
+  if (logo) setTimeout(function () { logo.classList.add('loaded'); }, 80);
 
   /* ---- Hero entrance: called after loader done ---- */
   function triggerHeroEntrance() {
@@ -160,10 +163,16 @@
       window.matchMedia('(pointer: fine)').matches &&
       window.matchMedia('(hover: hover)').matches) {
     var mx = -100, my = -100, cx = -100, cy = -100;
+    var vx = 0, vy = 0; // velocity for spring
     document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
     (function tick() {
-      cx += (mx - cx) * 0.18;
-      cy += (my - cy) * 0.18;
+      /* Spring physics: stiffness=0.15, damping=0.75 → smooth + slight overshoot */
+      vx += (mx - cx) * 0.15;
+      vy += (my - cy) * 0.15;
+      vx *= 0.75;
+      vy *= 0.75;
+      cx += vx;
+      cy += vy;
       cursorEl.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
       requestAnimationFrame(tick);
     })();
