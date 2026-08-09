@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fadil Iyad Rofid - ML & NLP Portfolio</title>
+  <title>Fadil Iyad Rofid - ML &amp; NLP Portfolio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="description" content="Portfolio of Fadil Iyad Rofid: 59 ML projects and 29 NLP projects, end-to-end pipelines with Flask APIs, training scripts, and demos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20250810a">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js?v=20250810a"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js?v=20250810a"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollSmoother.min.js?v=20250810a"></script>
+  <link rel="stylesheet" href="assets/style.css?v=20250810w">
+  <script src="assets/lenis.min.js?v=20250810a"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js?v=20250810a"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js?v=20250810a"></script>
   <script type="importmap">
   {
     "imports": {
@@ -20,14 +21,13 @@
     }
   }
   </script>
-  <script type="module" src="assets/three-scene.js?v=20250810a"></script>
+  <script type="module" src="assets/marquee.js?v=20250810v"></script>
   <script type="module" src="assets/main.js?v=20250810a"></script>
 </head>
 <body>
   <!-- Loading screen -->
   <div id="loader" aria-live="polite" aria-label="Loading">
     <div id="loader-logo">
-      <div class="logo-mark" aria-hidden="true">F</div>
       <span id="loader-name">Fadil Iyad Rofid</span>
     </div>
     <div id="loader-bar"><div id="loader-fill"></div></div>
@@ -39,12 +39,31 @@
   <a href="#ml" class="skip-link">Skip to projects</a>
 
   <header class="hero">
-    <canvas id="three-canvas" aria-hidden="true"></canvas>
+    <!-- SVG path for photo marquee (invisible, used by CSS offset-path) -->
+    <svg class="hero-marquee-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <filter id="glitch-red">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="glitch-green">
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="glitch-blue">
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+        </filter>
+      </defs>
+      <path id="hero-marquee-path" d="M1 209.434C58.5872 255.935 387.926 325.938 482.583 209.434C600.905 63.8051 525.516 -43.2211 427.332 19.9613C329.149 83.1436 352.902 242.723 515.041 267.302C644.752 286.966 800 240 840 230" fill="none" stroke="none"/>
+    </svg>
+    <!-- Photo marquee along SVG path (built by assets/marquee.js) -->
+    <div class="hero-marquee-photos" id="hero-marquee-photos" aria-hidden="true"></div>
+
+    <!-- Glitch portrait: 3 RGB-shifted copies + base, with 3D wobble + scan-line + slice bands -->
+    <!-- Portrait (top-right, clean) -->
+    <div class="hero-glitch" aria-hidden="true">
+      <img class="hero-glitch-base" src="assets/profile-glitch.png" alt="">
+    </div>
+
     <nav class="nav" aria-label="Primary">
-      <a href="#" class="logo">
-        <span class="logo-mark" aria-hidden="true">F</span>
-        <span class="logo-text">Fadil Iyad Rofid</span>
-      </a>
       <ul class="nav-links">
         <li><a href="#ml">Project-ML</a></li>
         <li><a href="#nlp">Project-NLP</a></li>
@@ -69,36 +88,14 @@
     </nav>
 
     <div class="hero-inner">
-      <!-- Role pills + status (lannino-style, monokrom) -->
-      <div class="hero-meta">
-        <div class="hero-pills">
-          <span class="pill">ML Engineer</span>
-          <span class="pill">NLP Engineer</span>
-        </div>
-        <div class="hero-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="status-text">Open to opportunities &middot; Indonesia</span>
-        </div>
-      </div>
-
-      <!-- Big typographic title -->
+      <!-- Big typographic title (centered over photo marquee) -->
       <h1 class="hero-title">
         <span class="line"><span>Fadil</span></span>
         <span class="line"><span>Iyad Rofid</span></span>
       </h1>
 
-      <!-- Keywords: large, confident (lannino: Interactive/Immersive/Impactful) -->
-      <div class="hero-keywords" aria-hidden="true">
-        <span class="kw">Systems</span>
-        <span class="kw-sep" aria-hidden="true"></span>
-        <span class="kw">Pipelines</span>
-        <span class="kw-sep" aria-hidden="true"></span>
-        <span class="kw">APIs</span>
-      </div>
-
       <p class="hero-tagline">
-        59 ML projects &amp; 29 NLP projects — all end-to-end, production-shaped.
-        Flask APIs, training scripts, demos. Built to ship, not to collect dust.
+        59 ML &amp; 29 NLP projects — end-to-end, production-shaped.
       </p>
 
       <div class="hero-actions">
@@ -113,52 +110,11 @@
         </a>
       </div>
 
-      <!-- Stats strip -->
-      <dl class="hero-stats">
-        <div>
-          <dt>Total projects</dt>
-          <dd data-count="88">0</dd>
-        </div>
-        <div>
-          <dt>ML projects</dt>
-          <dd data-count="59">0</dd>
-        </div>
-        <div>
-          <dt>NLP projects</dt>
-          <dd data-count="29">0</dd>
-        </div>
-        <div>
-          <dt>Lines of Python</dt>
-          <dd data-count="37" data-suffix="k+">0</dd>
-        </div>
-      </dl>
-
-      <!-- Marquee -->
-      <div class="hero-marquee" aria-hidden="true">
-        <div class="hero-marquee-track">
-          <span class="hero-marquee-item">Machine Learning<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Natural Language Processing<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Deep Learning<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Computer Vision<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Flask API<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Streamlit Dashboard<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">PyTorch<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">scikit-learn<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">HuggingFace Transformers<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">XGBoost<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">ChromaDB<span class="m-sep"></span></span>
-          <!-- Duplicate for seamless loop -->
-          <span class="hero-marquee-item">Machine Learning<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Natural Language Processing<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Deep Learning<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Computer Vision<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Flask API<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">Streamlit Dashboard<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">PyTorch<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">scikit-learn<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">HuggingFace Transformers<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">XGBoost<span class="m-sep"></span></span>
-          <span class="hero-marquee-item">ChromaDB<span class="m-sep"></span></span>
+      <!-- Subtle role labels below CTAs -->
+      <div class="hero-meta" aria-hidden="true">
+        <div class="hero-pills">
+          <span class="pill">ML Engineer</span>
+          <span class="pill">NLP Engineer</span>
         </div>
       </div>
     </div>
@@ -181,18 +137,6 @@
       <div class="gallery-caption">
         <span class="gallery-caption-text">Fadil Iyad Rofid &mdash; Software Engineer, Indonesia</span>
       </div>
-    </section>
-
-    <!-- Selected Works showcase (lannino-style: horizontal scroll list) -->
-    <section class="selected-works" aria-label="Selected works">
-      <div class="sw-header">
-        <h2 class="sw-title scrub">Selected Works</h2>
-        <a href="#ml-grid" class="sw-all scrub">
-          View all projects
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-      <div id="selected-works-list" class="sw-list" aria-live="polite"></div>
     </section>
 
     <!-- ML Projects -->

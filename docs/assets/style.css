@@ -98,24 +98,19 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
 .skip-link:focus { top: 0; }
 
-/* ============ Custom Cursor (GPU-accelerated) ============ */
+/* ============ Custom Cursor (spring-driven by JS) ============ */
 .cursor {
   position: fixed;
   left: 0; top: 0;
-  width: var(--cursor-size);
-  height: var(--cursor-size);
+  width: 40px;
+  height: 40px;
   border: 2px solid var(--fg);
   border-radius: 50%;
   pointer-events: none;
   z-index: 10000;
-  transition: width 0.2s var(--ease-spring),
-              height 0.2s var(--ease-spring),
-              background 0.2s ease,
-              border-color 0.2s ease;
-  mix-blend-mode: difference;
+  /* mix-blend-mode: difference; */
 }
-.cursor.hovering { width: calc(var(--cursor-size) * 1.5); height: calc(var(--cursor-size) * 1.5); background: var(--fg); }
-.cursor-clicking { width: calc(var(--cursor-size) * 0.7); height: calc(var(--cursor-size) * 0.7); }
+.cursor.hovering { border-color: var(--fg); background: var(--fg); }
 
 /* ============ Link Underline ============ */
 .link-underline { position: relative; display: inline-block; }
@@ -140,9 +135,10 @@ img.grayscale, .grayscale img { filter: grayscale(1); }
 
 /* ============ Nav ============ */
 .nav {
+  position: relative;
   display: flex; justify-content: space-between; align-items: center;
   max-width: var(--max); margin: 0 auto; width: 100%;
-  z-index: 10; padding: 20px 0;
+  z-index: 10; padding: 20px var(--space-4);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 .logo { display: flex; align-items: center; gap: var(--space-1); font-weight: 600; font-size: 14px; }
@@ -171,15 +167,62 @@ img.grayscale, .grayscale img { filter: grayscale(1); }
 /* ============ Hero ============ */
 .hero {
   min-height: 100dvh;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: var(--space-3) var(--space-4) var(--space-4);
   position: relative; isolation: isolate;
+  overflow: hidden;
 }
 
-#three-canvas {
+/* Photo marquee fills hero as background; children are absolute, so container needs explicit fill */
+.hero-marquee-svg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   z-index: 0; pointer-events: none;
+  overflow: visible;
+}
+
+.hero-marquee-photos {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+  overflow: hidden;
+  /* ponytail: dim photos to subtle backdrop so title and glitch portrait stay focal */
+}
+
+.hero-marquee-photos .hero-marquee-photo {
+  opacity: 0.32;
+  filter: grayscale(100%) blur(1px);
+}
+
+.hero-inner {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  max-width: var(--max); margin: 0 auto; width: 100%;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  text-align: center;
+}
+
+/* ============================================================
+   Hero glitch portrait — RGB-shifted layers + 3D wobble
+   Positioned top of hero, behind nav (z-0/1) and overlay (z-2)
+   ponytail: pure CSS keyframes — GSAP not needed for looping effect
+   ============================================================ */
+/* Portrait fixed overlay — covers entire right side, including scrolling sections */
+.hero-glitch {
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%; height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-glitch-base {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.65;
 }
 
 .hero::before {
@@ -190,7 +233,7 @@ img.grayscale, .grayscale img { filter: grayscale(1); }
   opacity: 0.4; z-index: 0; pointer-events: none;
 }
 
-.hero > *:not(#three-canvas) { position: relative; z-index: 1; }
+.hero > *:not(.hero-marquee-svg):not(.hero-marquee-photos):not(.hero-inner):not(.hero::before) { position: relative; z-index: 3; }
 
 .hero-inner {
   max-width: var(--max); margin: 0 auto; width: 100%;
@@ -272,15 +315,16 @@ img.grayscale, .grayscale img { filter: grayscale(1); }
   font-size: clamp(60px, 13cqw, 180px);
   line-height: 0.9; letter-spacing: -0.045em; font-weight: 600;
   margin-bottom: var(--space-3);
+  position: relative;
 }
 
 .hero-tagline {
   font-size: clamp(16px, 2cqw, 20px);
   color: var(--fg-soft); max-width: 560px;
-  margin-bottom: var(--space-4); line-height: 1.55;
+  margin: 0 auto var(--space-4); line-height: 1.55;
 }
 
-.hero-actions { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); flex-wrap: wrap; }
+.hero-actions { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); flex-wrap: wrap; justify-content: center; }
 .btn {
   display: inline-flex; align-items: center; gap: var(--space-1);
   padding: 12px 20px; border-radius: var(--radius);

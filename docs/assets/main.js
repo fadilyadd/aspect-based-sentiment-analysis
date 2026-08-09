@@ -1,18 +1,28 @@
 /* Fadil Iyad Rofid — main.js
- * Scroll animations (lannino-style):
- *   - Loading screen: progress bar → fade out
- *   - Hero entrance: wipe from bottom (fires after loader)
- *   - Hero exit: gentle fade on scroll
- *   - Cursor: GPU translate3d, touch-safe
- *   - Gallery: per-photo parallax depth + unison drift (pinned)
- *   - Section titles: letter-by-letter clip-path wipe (pre-hidden)
- *   - Project cards: alternating slide-in
- *   - Selected Works: index-style list render
- *   - ScrollTrigger.refresh() after async render
+ * Lenis smooth scroll + GSAP ScrollTrigger sync
+ * Awwwards-level: spring cursor, hero mouse-parallax, clip-path reveals, pinned gallery
  */
 
 (function () {
   'use strict';
+
+  /* ---- Lenis Smooth Scroll ---- */
+  var lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+      syncTouch: false,
+    });
+    // Sync with GSAP ScrollTrigger
+    lenis.on('scroll', function () {
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
+    });
+    gsap.ticker.add(function (time) {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
 
   /* ---- Loading Screen ---- */
   var loader = document.getElementById('loader');
@@ -32,11 +42,10 @@
     prog = Math.min(prog + Math.random() * 0.15, 0.7);
     setProgress(prog);
   }, 80);
-  // Start logo animation early
   var logo = document.getElementById('loader-logo');
   if (logo) setTimeout(function () { logo.classList.add('loaded'); }, 80);
 
-  /* ---- Hero entrance: called after loader done ---- */
+  /* ---- Hero entrance: fires after loader done ---- */
   function triggerHeroEntrance() {
     if (typeof gsap === 'undefined') {
       var hi = document.querySelector('.hero-inner');
@@ -107,7 +116,7 @@
           </a>';
         }
 
-        /* ---- Selected Works: pick 4-6 impressive projects, render as index list ---- */
+        /* ---- Selected Works ---- */
         var swNames = [
           '01-rag-knowledge-base-qa',
           'emotion-detection-ibm',
@@ -122,12 +131,11 @@
             : 'https://github.com/fadilyadd/portfolio/tree/main/' + p.path;
           var num = String(idx + 1).padStart(2, '0');
           var cat = esc(p.category || section);
-          var meta = cat;
           swItems.push(
             '<a class="sw-item scrub" href="' + href + '" target="_blank" rel="noopener">\
               <span class="sw-num">' + num + '</span>\
               <span class="sw-name">' + esc(p.name) + '</span>\
-              <span class="sw-meta">' + meta + '</span>\
+              <span class="sw-meta">' + cat + '</span>\
               <svg class="sw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>\
             </a>'
           );
@@ -157,27 +165,63 @@
       .catch(function (err) { console.error('Failed to load projects.json:', err); });
   }
 
-  /* ---- Cursor ---- */
-  var cursorEl = document.getElementById('cursor');
-  if (cursorEl &&
-      window.matchMedia('(pointer: fine)').matches &&
-      window.matchMedia('(hover: hover)').matches) {
+  /* ===================================================
+     SPRING CURSOR
+  =================================================== */
+  (function initCursor() {
+    var cursorEl = document.getElementById('cursor');
+    if (!cursorEl) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    if (!window.matchMedia('(hover: hover)').matches) return;
+
     var mx = -100, my = -100;
-    document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
+    var cx = -100, cy = -100;
+    var scale = 1, targetScale = 1;
+
+    document.addEventListener('mousemove', function (e) {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest('a,button,.project-card,.btn,.pill,.sw-item,.cert-card,.gallery-item,.kw,.cert-card--small')) {
+        targetScale = 1.8;
+        cursorEl.classList.add('hovering');
+      }
+    });
+
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest('a,button,.project-card,.btn,.pill,.sw-item,.cert-card,.gallery-item,.kw,.cert-card--small')) {
+        targetScale = 1;
+        cursorEl.classList.remove('hovering');
+      }
+    });
+
+    document.addEventListener('mousedown', function () { targetScale = 0.65; });
+    document.addEventListener('mouseup',   function () { targetScale = 1; });
+    document.addEventListener('mouseleave', function () { cursorEl.style.opacity = '0'; });
+    document.addEventListener('mouseenter', function () { cursorEl.style.opacity = '1'; });
+
     (function tick() {
-      cursorEl.style.left = mx + 'px';
-      cursorEl.style.top  = my + 'px';
+      /* Spring lerp */
+      var lerp = 0.15;
+      cx += (mx - cx) * lerp;
+      cy += (my - cy) * lerp;
+      scale += (targetScale - scale) * 0.2;
+
+      var halfSize = 20 * scale;
+      cursorEl.style.left   = (cx - halfSize) + 'px';
+      cursorEl.style.top    = (cy - halfSize) + 'px';
+      cursorEl.style.width  = (halfSize * 2) + 'px';
+      cursorEl.style.height = (halfSize * 2) + 'px';
+
       requestAnimationFrame(tick);
     })();
-    document.addEventListener('mouseover',  function (e) { if (e.target.closest('a,button,.project-card,.btn,.pill,.sw-item,.cert-card')) cursorEl.classList.add('hovering'); });
-    document.addEventListener('mouseout',   function (e) { if (e.target.closest('a,button,.project-card,.btn,.pill,.sw-item,.cert-card')) cursorEl.classList.remove('hovering'); });
-    document.addEventListener('mousedown',  function ()  { cursorEl.classList.add('cursor-clicking'); });
-    document.addEventListener('mouseup',    function ()  { cursorEl.classList.remove('cursor-clicking'); });
-    document.addEventListener('mouseleave', function ()  { cursorEl.style.opacity = '0'; });
-    document.addEventListener('mouseenter', function ()  { cursorEl.style.opacity = '1'; });
-  }
+  })();
 
-  /* ---- Lightbox ---- */
+  /* ===================================================
+     LIGHTBOX
+  =================================================== */
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
   document.querySelectorAll('[data-lightbox]').forEach(function (link) {
@@ -186,7 +230,9 @@
       var src = link.getAttribute('href');
       if (lightboxImg && src) {
         lightboxImg.src = src;
-        lightboxImg.alt = link.querySelector('.cert-name') ? link.querySelector('.cert-name').textContent : 'Certificate';
+        lightboxImg.alt = link.querySelector('.cert-name')
+          ? link.querySelector('.cert-name').textContent
+          : 'Certificate';
         lightbox.removeAttribute('hidden');
         document.body.style.overflow = 'hidden';
       }
@@ -207,7 +253,9 @@
     });
   }
 
-  /* ---- Counters ---- */
+  /* ===================================================
+     COUNTERS (IntersectionObserver → GSAP tween)
+  =================================================== */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -233,13 +281,8 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
-    if (typeof ScrollSmoother !== 'undefined') {
-      gsap.registerPlugin(ScrollSmoother);
-      ScrollSmoother.create({ effects: true, smooth: true });
-    }
-    gsap.ticker.lagSmoothing(false);
 
-    /* ---- HERO: gentle exit on scroll ---- */
+    /* ---- HERO: exit on scroll + mouse parallax ---- */
     gsap.timeline({
       scrollTrigger: {
         trigger: '.hero',
@@ -247,11 +290,36 @@
         end: 'bottom top',
         scrub: true,
       }
-    }).to('.hero-title', { opacity: 0.2, scale: 0.97, ease: 'none' })
+    }).to('.hero-title', { opacity: 0.2, scale: 0.97, ease: 'none' }, 0)
       .to('.hero-meta, .hero-keywords', { opacity: 0, y: -20, ease: 'none' }, 0)
       .to('.hero-tagline, .hero-actions', { opacity: 0, y: -16, ease: 'none' }, 0.1);
 
-    /* ---- GALLERY (pinned) ---- */
+    /* Hero mouse parallax (subtle depth) */
+    (function heroParallax() {
+      var hero = document.querySelector('.hero');
+      if (!hero) return;
+      var mx = 0, my = 0;
+      var cx = 0, cy = 0;
+      var inner = hero.querySelector('.hero-inner');
+      if (!inner) return;
+
+      hero.addEventListener('mousemove', function (e) {
+        var rect = hero.getBoundingClientRect();
+        mx = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+        my = (e.clientY - rect.top  - rect.height / 2) / (rect.height / 2);
+      });
+
+      gsap.ticker.add(function () {
+        cx += (mx - cx) * 0.05;
+        cy += (my - cy) * 0.05;
+        gsap.set(inner, {
+          x: cx * 12,
+          y: cy * 8,
+        });
+      });
+    })();
+
+    /* ---- GALLERY (pinned parallax) ---- */
     var gallery = document.querySelector('.gallery-top');
     if (gallery) {
       var items = gallery.querySelectorAll('.gallery-item');
@@ -284,7 +352,7 @@
       }
     }
 
-    /* ---- SELECTED WORKS: staggered entrance ---- */
+    /* ---- SELECTED WORKS title reveal ---- */
     var swSection = document.querySelector('.selected-works');
     if (swSection) {
       var swTitle = swSection.querySelector('.sw-title');
@@ -344,9 +412,18 @@
         });
       }
     });
+
+    /* ---- ABOUT section ---- */
+    var about = document.querySelector('.about-body');
+    if (about) {
+      gsap.from(about.querySelectorAll('p'), {
+        opacity: 0, y: 24, duration: 0.7, stagger: 0.12, ease: 'power2.out',
+        scrollTrigger: { trigger: about, start: 'top 85%' },
+      });
+    }
   }
 
-  /* Project cards — alternating slide-in */
+  /* ---- Project cards: alternating slide-in ---- */
   function setupProjectCards() {
     if (typeof gsap === 'undefined') return;
     var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -376,7 +453,7 @@
     });
   }
 
-  /* Selected works items — staggered entrance */
+  /* ---- Selected works items: staggered entrance ---- */
   function setupSelectedWorks() {
     if (typeof gsap === 'undefined') return;
     var swItems = document.querySelectorAll('.sw-item');
@@ -409,4 +486,5 @@
   } else {
     setup();
   }
+
 })();
