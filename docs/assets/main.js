@@ -162,18 +162,11 @@
   if (cursorEl &&
       window.matchMedia('(pointer: fine)').matches &&
       window.matchMedia('(hover: hover)').matches) {
-    var mx = -100, my = -100, cx = -100, cy = -100;
-    var vx = 0, vy = 0; // velocity for spring
+    var mx = -100, my = -100;
     document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
     (function tick() {
-      /* Spring physics: stiffness=0.15, damping=0.75 → smooth + slight overshoot */
-      vx += (mx - cx) * 0.15;
-      vy += (my - cy) * 0.15;
-      vx *= 0.75;
-      vy *= 0.75;
-      cx += vx;
-      cy += vy;
-      cursorEl.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      cursorEl.style.left = mx + 'px';
+      cursorEl.style.top  = my + 'px';
       requestAnimationFrame(tick);
     })();
     document.addEventListener('mouseover',  function (e) { if (e.target.closest('a,button,.project-card,.btn,.pill,.sw-item,.cert-card')) cursorEl.classList.add('hovering'); });
