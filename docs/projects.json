@@ -699,6 +699,13 @@
       "path": "Project-NLP/Text-Understanding/text-style-transfer"
     },
     {
+      "name": "otarecom-web-rekomendasi-anime",
+      "description": "Chatbot rekomendasi anime interaktif via obrolan natural — Next.js + Flowise RAG chatbot.",
+      "interactive": false,
+      "category": "Conversational-AI",
+      "href": "https://github.com/fadilyadd/OtaRecom-Web-Rekomendasi-Anime"
+    },
+    {
       "name": "toxic-comment-classifier",
       "port": 6006,
       "description": "A fullstack NLP application for classifying comments as toxic or non-toxic using TF-IDF vectorization and Logistic Regre",
